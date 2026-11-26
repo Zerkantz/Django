@@ -72,7 +72,42 @@ La API se encuentra versionada bajo el prefijo `/api/v1/`:
 
 ---
 
-## 🛠️ Instalación y Puesta en Marcha
+## 🐳 Instalación y Ejecución con Docker Compose (Un Solo Comando — RA4)
+
+El proyecto completo (**Frontend React + Vite**, **Backend Django REST + Swagger** y **Base de Datos MySQL 8**) está contenerizado y orquestado mediante `docker-compose.yml`, conectado en la red interna `tienda-net` y con volumen persistente `mysql_data`.
+
+### 1. Clonar el repositorio y configurar variables de entorno
+```bash
+git clone https://github.com/Zerkantz/Django.git
+cd Django
+cp .env.example .env   # En PowerShell: Copy-Item .env.example .env
+```
+
+### 2. Construir y levantar los 3 contenedores
+```bash
+docker compose up -d --build
+```
+Verificar que los 3 servicios estén corriendo (`Up`):
+```bash
+docker ps
+```
+
+### 3. Accesos en el navegador
+- **Frontend (React + Vite):** `http://localhost:5173`
+- **Backend API (Swagger UI):** `http://localhost:8000` (redirige a `/swagger/`)
+
+### 4. Prueba de persistencia y apagado
+```bash
+# Apagar contenedores conservando el volumen mysql_data
+docker compose down
+
+# Volver a encender todo el stack
+docker compose up -d
+```
+
+---
+
+## 🛠️ Instalación Manual Local (Sin Docker)
 
 ### 1. Clonar el repositorio
 ```bash
